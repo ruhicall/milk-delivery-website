@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Milk Delivery</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+.container{
+margin-top:50px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:10px;
+display:inline-block;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+input{
+padding:10px;
+margin:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🥛 Fresh Milk Delivery</h1>
+
+<div class="container">
+
+<div class="card">
+<h3>Cow Milk</h3>
+<p>$2 per litre</p>
+<button onclick="order('Cow Milk')">Order</button>
+</div>
+
+<div class="card">
+<h3>Goat Milk</h3>
+<p>$3 per litre</p>
+<button onclick="order('Goat Milk')">Order</button>
+</div>
+
+<div class="card">
+<h3>Organic Milk</h3>
+<p>$4 per litre</p>
+<button onclick="order('Organic Milk')">Order</button>
+</div>
+
+</div>
+
+<h2>Place Order</h2>
+
+<input id="name" placeholder="Your name">
+<br>
+
+<input id="address" placeholder="Your address">
+<br><br>
+
+<p id="selected"></p>
+
+<button onclick="submitOrder()">Submit Order</button>
+
+<script>
+
+let selectedProduct="";
+
+function order(product){
+
+selectedProduct=product;
+
+document.getElementById("selected").innerText=
+"Selected: "+product;
+
+}
+
+function submitOrder(){
+
+let name=document.getElementById("name").value;
+let address=document.getElementById("address").value;
+
+if(name=="" || address==""){
+
+alert("Please fill all fields");
+
+return;
+
+}
+
+alert(
+"Order received!\n\n"+
+"Name: "+name+
+"\nMilk: "+selectedProduct+
+"\nAddress: "+address
+);
+
+}
+
+</script>
+
+</body>
+
+</html>
